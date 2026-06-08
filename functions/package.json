@@ -1,0 +1,35 @@
+{
+  "name": "hoverboard-functions",
+  "private": true,
+  "description": "Hoverboard serverless functions",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "type": "module",
+  "engines": {
+    "node": "22",
+    "npm": "10"
+  },
+  "scripts": {
+    "build": "npm run clean && concurrently npm:build:*",
+    "build:index": "cpx \"../dist/*.html\" dist --verbose",
+    "build:src": "tsc",
+    "clean": "rm -rf dist",
+    "start": "npm run clean && concurrently --kill-others npm:start:*",
+    "start:index": "npm run build:index -- --watch",
+    "start:src": "npm run build:src -- --watch"
+  },
+  "dependencies": {
+    "@google-cloud/storage": "^7.19.0",
+    "express": "^5.2.1",
+    "firebase-admin": "^12.7.0",
+    "firebase-functions": "^5.1.1",
+    "node-fetch": "^3.3.2"
+  },
+  "devDependencies": {
+    "@jest/globals": "^30.3.0",
+    "@tsconfig/node22": "^22.0.5",
+    "concurrently": "^9.2.1",
+    "cpx2": "^8.0.2",
+    "typescript": "^5.9.3"
+  }
+}
