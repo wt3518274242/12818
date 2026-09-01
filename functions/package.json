@@ -27,7 +27,7 @@
   },
   "devDependencies": {
     "@jest/globals": "^30.3.0",
-    "@tsconfig/node22": "^22.0.5",
+    "@tsconfig/node22": "^22.0.6",
     "concurrently": "^9.2.1",
     "cpx2": "^8.0.2",
     "typescript": "^5.9.3"
